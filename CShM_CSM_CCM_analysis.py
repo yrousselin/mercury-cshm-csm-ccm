@@ -14,6 +14,10 @@ MAX_CN = 12
 BOND_TOL = 0.45      # tolérance (Å) ajoutée à la somme des rayons covalents
 R_SEARCH = 3.3       # rayon max (Å) de recherche autour du métal
 MIN_DIST = 0.6       # en dessous : atome superposé (désordre) -> ignoré
+# Atome "caché derrière" un donneur : C d'un carboxylate chélatant, N d'un nitrate bidentate...
+# Il est éliminé s'il est lié à un donneur plus proche du métal et plus loin que lui d'au moins SHADOW_GAP.
+SHADOW_GAP = 0.4     # Å (un vrai ligand η2, ex. alcène ou peroxo, a ses deux atomes à distances voisines)
+LIG_BOND_TOL = 0.40  # Å, tolérance pour décider si deux atomes du ligand sont liés entre eux
 
 # Rayons covalents (Cordero 2008) pour les cas où l'API ne les fournit pas
 COV_RADII = {
@@ -281,7 +285,25 @@ def crystal_neighbours(crystal, metal):
             if all(np.linalg.norm(_xyz(at) - _xyz(o)) > 0.1 for o, _ in found):
                 found.append((at, d))
     found.sort(key=lambda t: t[1])
-    return [at for at, _ in found]
+    return [at for at, _ in _drop_shadowed(found)]
+
+def _drop_shadowed(found):
+    """Retire les atomes situés derrière un donneur auquel ils sont liés.
+
+    Ex. uranyle + carboxylate chélatant : U-O ≈ 2.4 Å mais U···C ≈ 3.15 Å, ce qui
+    passe le critère r(U)+r(C)+BOND_TOL (= 3.17 Å) -> CN artificiellement +1.
+    `found` doit être trié par distance croissante.
+    """
+    kept = []
+    for at, d in found:
+        shadowed = any(
+            d - dd > SHADOW_GAP
+            and np.linalg.norm(_xyz(at) - _xyz(o)) <= _cov_radius(at) + _cov_radius(o) + LIG_BOND_TOL
+            for o, dd in kept
+        )
+        if not shadowed:
+            kept.append((at, d))
+    return kept
 
 def build_sites(entry, selected_atoms):
     sel = list(selected_atoms)

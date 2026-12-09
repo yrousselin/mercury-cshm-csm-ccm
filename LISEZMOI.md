@@ -17,7 +17,7 @@ Pour chaque centre métallique ayant de 2 à 12 atomes donneurs, le rapport donn
 **Quels atomes sont pris en compte**
 
 - Si vous **sélectionnez des atomes** dans Mercury avant de lancer le script (exactement un métal et ses atomes donneurs), seul ce site est analysé.
-- Sinon, chaque métal indépendant par symétrie est analysé. Sa sphère de coordination complète est **reconstruite à partir de la maille et des opérateurs de symétrie** : le script fonctionne donc aussi pour les **MOF, les polymères de coordination et les métaux sur position spéciale** (par exemple Zn dans le ZIF-8, où l'unité asymétrique ne contient qu'un des quatre N). Les atomes donneurs sont les atomes non hydrogène et non métalliques plus proches que la somme des rayons covalents + 0,45 Å. Si la structure n'a pas de maille, ce sont les liaisons définies dans Mercury qui sont utilisées.
+- Sinon, chaque métal indépendant par symétrie est analysé. Sa sphère de coordination complète est **reconstruite à partir de la maille et des opérateurs de symétrie** : le script fonctionne donc aussi pour les **MOF, les polymères de coordination et les métaux sur position spéciale** (par exemple Zn dans le ZIF-8, où l'unité asymétrique ne contient qu'un des quatre N). Les atomes donneurs sont les atomes non hydrogène et non métalliques plus proches que la somme des rayons covalents + 0,45 Å. Un atome lié à un donneur plus proche et situé au moins 0,4 Å plus loin que lui du métal (le C d'un carboxylate chélatant, le N d'un nitrate bidentate) n'est pas compté. Si la structure n'a pas de maille, ce sont les liaisons définies dans Mercury qui sont utilisées.
 - Le rapport donne, pour chaque métal, la liste des atomes donneurs et leurs distances, pour vérifier la sphère de coordination d'un coup d'œil.
 
 ## Prérequis
@@ -98,7 +98,7 @@ Sous Windows, écrivez le chemin avec des barres obliques `/`, comme ci-dessus.
 ## Limites
 
 - Nombres de coordination de 2 à 12 uniquement. Les autres sites sont signalés comme ignorés.
-- Les atomes donneurs sont trouvés par un critère de distance (somme des rayons covalents + `BOND_TOL` = 0,45 Å, au plus `R_SEARCH` = 3,3 Å). Pour des contacts métal–ligand longs ou ambigus (carboxylates chélatants, contacts axiaux faibles), ajustez ces deux valeurs en tête du script, ou sélectionnez vous-même les atomes donneurs. Les contacts métal–métal ne sont pas comptés.
+- Les atomes donneurs sont trouvés par un critère de distance (somme des rayons covalents + `BOND_TOL` = 0,45 Å, au plus `R_SEARCH` = 3,3 Å). Pour des contacts métal–ligand longs ou ambigus (contacts axiaux faibles), ajustez ces deux valeurs en tête du script, ou sélectionnez vous-même les atomes donneurs. Les contacts métal–métal ne sont pas comptés.
 - Pour les structures désordonnées, vérifiez la liste des donneurs dans le rapport : des atomes de plusieurs composantes de désordre peuvent être comptés.
 
 ## Dépannage
@@ -108,6 +108,7 @@ Le rapport affiche le message d'erreur complet. Les cas les plus fréquents :
 | Message dans le rapport | Cause | Solution |
 |---|---|---|
 | `Zn1 : CN 1 ignoré` (ou nombre de coordination trop faible) | ancienne version du script, qui ne lisait que l'unité asymétrique | utiliser la version actuelle |
+| nombre de coordination trop élevé d'une unité, avec un C ou un N vers 3 Å du métal (ex. carboxylates d'uranyle) | ancienne version du script, qui comptait le C d'un carboxylate chélatant comme donneur | utiliser la version actuelle |
 | `ModuleNotFoundError: No module named 'cosymlib'` | cosymlib n'est pas installé dans le Python de `PYTHON_EXTERNE` (souvent après une mise à jour de la CSD) | lancer la commande `pip install` indiquée à la fin du message |
 | `processus tué par le signal 11` | cosymlib a planté sur une mesure | les autres mesures sont quand même données ; celle qui a échoué est signalée en rouge |
 
