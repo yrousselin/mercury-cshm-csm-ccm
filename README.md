@@ -19,7 +19,7 @@ The report is in French.
 **Which atoms are used**
 
 - If you **select atoms** in Mercury before running the script (exactly one metal plus its donor atoms), only that site is analysed.
-- Otherwise, every symmetry-independent metal is analysed. Its full coordination sphere is **rebuilt from the unit cell and the symmetry operators**, so the script also works for **MOFs, coordination polymers and metals on special positions** (for example Zn in ZIF-8, where the asymmetric unit holds only one of the four N atoms). Donor atoms are the non-hydrogen, non-metal atoms closer than the sum of the covalent radii + 0.45 Å. If the structure has no unit cell, the bonds defined in Mercury are used instead.
+- Otherwise, every symmetry-independent metal is analysed. Its full coordination sphere is **rebuilt from the unit cell and the symmetry operators**, so the script also works for **MOFs, coordination polymers and metals on special positions** (for example Zn in ZIF-8, where the asymmetric unit holds only one of the four N atoms). Donor atoms are the non-hydrogen, non-metal atoms closer than the sum of the covalent radii + 0.45 Å. An atom bonded to a closer donor and lying at least 0.4 Å further from the metal (the C of a chelating carboxylate, the N of a bidentate nitrate) is not counted. If the structure has no unit cell, the bonds defined in Mercury are used instead.
 - The report lists the donor atoms and their distances for each metal, so you can check the coordination sphere at a glance.
 
 ## Requirements
@@ -100,7 +100,7 @@ On Windows, write the path with forward slashes `/`, as above.
 ## Limitations
 
 - Coordination numbers from 2 to 12 only. Other sites are listed as skipped.
-- Donor atoms are found with a distance criterion (sum of covalent radii + `BOND_TOL` = 0.45 Å, at most `R_SEARCH` = 3.3 Å). For long or ambiguous metal–ligand contacts (chelating carboxylates, weak axial contacts), adjust these two values at the top of the script, or select the donor atoms yourself. Metal–metal contacts are not counted as donors.
+- Donor atoms are found with a distance criterion (sum of covalent radii + `BOND_TOL` = 0.45 Å, at most `R_SEARCH` = 3.3 Å). For long or ambiguous metal–ligand contacts (weak axial contacts), adjust these two values at the top of the script, or select the donor atoms yourself. Metal–metal contacts are not counted as donors.
 - With disordered structures, check the donor list in the report: atoms of several disorder components may be counted.
 
 ## Troubleshooting
@@ -110,6 +110,7 @@ The report shows the full error message. The most common cases:
 | Message in the report | Cause | Fix |
 |---|---|---|
 | `Zn1 : CN 1 ignoré` (or a coordination number that is too low) | old version of the script, which only read the asymmetric unit | use the current version |
+| coordination number one too high, with a C or N about 3 Å from the metal (e.g. uranyl carboxylates) | old version of the script, which counted the C of a chelating carboxylate as a donor | use the current version |
 | `ModuleNotFoundError: No module named 'cosymlib'` | cosymlib is not installed in the Python given by `PYTHON_EXTERNE` (often after a CSD update) | run the `pip install` command shown at the end of the message |
 | `processus tué par le signal 11` | cosymlib crashed on one measure | the other measures are still given; the failed one is listed in red |
 
