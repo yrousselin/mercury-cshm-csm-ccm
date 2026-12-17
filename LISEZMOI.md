@@ -1,5 +1,7 @@
 # Analyse de la géométrie de coordination (CShM, CSM, CCM) pour Mercury
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25333653.svg)](https://doi.org/10.5281/zenodo.25333653)
+
 *[English version: README.md](README.md)*
 
 Script Python pour **Mercury** (CCDC). Il décrit la forme, la symétrie et la chiralité de la **sphère de coordination des métaux** de la structure ouverte. Les calculs sont faits par la bibliothèque **cosymlib**, et les résultats s'affichent sous forme de rapport dans Mercury.
@@ -111,6 +113,15 @@ Le rapport affiche le message d'erreur complet. Les cas les plus fréquents :
 | nombre de coordination trop élevé d'une unité, avec un C ou un N vers 3 Å du métal (ex. carboxylates d'uranyle) | ancienne version du script, qui comptait le C d'un carboxylate chélatant comme donneur | utiliser la version actuelle |
 | `ModuleNotFoundError: No module named 'cosymlib'` | cosymlib n'est pas installé dans le Python de `PYTHON_EXTERNE` (souvent après une mise à jour de la CSD) | lancer la commande `pip install` indiquée à la fin du message |
 | `processus tué par le signal 11` | cosymlib a planté sur une mesure | les autres mesures sont quand même données ; celle qui a échoué est signalée en rouge |
+
+
+## Comment citer
+
+Si vous utilisez cet outil dans vos travaux, merci de le citer :
+
+> Rousselin, Y. (2026). *Coordination geometry analysis (CShM, CSM, CCM) for Mercury* (version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25333653
+
+Ce DOI renvoie toujours vers la dernière version ; chaque version a aussi son propre DOI sur Zenodo. Le bouton **Cite this repository** de GitHub donne la même référence aux formats APA et BibTeX.
 
 ## Crédits et références
 
