@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Coordination geometry analysis (CShM, CSM, CCM) for Mercury"
+abstract: "Python script for Mercury (CCDC) that describes the shape, symmetry and chirality of metal coordination spheres in the open crystal structure: continuous shape measures (CShM), continuous symmetry measures (CSM) and continuous chirality measures (CCM), computed with cosymlib."
+authors:
+  - family-names: Rousselin
+    given-names: Yoann
+    orcid: "https://orcid.org/0000-0002-6702-1303"
+    affiliation: "Institut de Chimie Moléculaire de l'Université de Bourgogne (ICMUB, UMR 6302 CNRS), Université Bourgogne Europe, Dijon, France"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/yrousselin/mercury-cshm-csm-ccm"
+keywords:
+  - "crystallography"
+  - "Mercury"
+  - "CCDC"
+  - "coordination chemistry"
+  - "continuous shape measures"
+  - "chirality"
+  - "cosymlib"
+  - "Python"
